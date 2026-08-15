@@ -13,13 +13,13 @@ compatibility_date = "2024-08-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "prompt-hub-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "778d3907-32b6-4694-a947-1f447657190c"
 migrations_dir = "migrations"
 
 # ---------- KV 命名空间（缓存分类 / 热门 Prompts） ----------
 [[kv_namespaces]]
 binding = "CACHE"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "be40bd089a1541fbb064252da987a4c9"
 
 # ---------- R2 存储桶（头像 / 封面图） ----------
 [[r2_buckets]]
