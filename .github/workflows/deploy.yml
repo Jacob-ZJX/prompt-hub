@@ -44,14 +44,14 @@ jobs:
 
       - name: 部署 Workers API
         working-directory: ./workers
-        run: npx wrangler deploy
+        run: npm run deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: 部署前端到 Cloudflare Pages
-        working-directory: ./
-        run: npx wrangler pages deploy dist --project-name=prompt-hub --branch=main
+        working-directory: ./workers
+        run: npx wrangler pages deploy ../dist --project-name=prompt-hub --branch=main
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
