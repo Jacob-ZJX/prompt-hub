@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
+
+/* 长 Prompt 内容区的等宽字体 */
+.prompt-code {
+  @apply font-mono text-sm leading-relaxed;
+}

@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "cloudflare.cloudflare-wrangler",
+    "saoudrizwan.claude-dev",
+    "ms-vscode.vscode-typescript-next"
+  ]
+}

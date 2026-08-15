@@ -1,0 +1,35 @@
+# ===== PromptHub Worker 配置 =====
+# 部署前请先执行：
+#   wrangler d1 create prompt-hub-db        # 拿到 database_id 填到下面
+#   wrangler kv namespace create CACHE      # 拿到 id 填到下面
+#   wrangler r2 bucket create prompt-hub-assets
+# 详见 docs/DEPLOY.md
+
+name = "prompt-hub-worker"
+main = "src/index.ts"
+compatibility_date = "2024-08-01"
+
+# ---------- D1 数据库 ----------
+[[d1_databases]]
+binding = "DB"
+database_name = "prompt-hub-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# ---------- KV 命名空间（缓存分类 / 热门 Prompts） ----------
+[[kv_namespaces]]
+binding = "CACHE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# ---------- R2 存储桶（头像 / 封面图） ----------
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "prompt-hub-assets"
+
+# ---------- 环境变量占位 ----------
+# 生产环境请用 `wrangler secret put <KEY>` 覆盖同名变量（secret 优先级更高）
+[vars]
+RESEND_API_KEY = ""
+AXIOM_TOKEN = ""
+AXIOM_DATASET = "prompt-hub"
+ENVIRONMENT = "development"
